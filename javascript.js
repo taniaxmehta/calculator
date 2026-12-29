@@ -33,34 +33,21 @@ const operate = function (operator, num1, num2, clicked) {
   switch (operator) {
     case "+":
       total = add(num1, num2);
-      display.textContent = total;
-      clicked = [total];
-      console.log("in here", operator, num1, num2);
-
-      return clicked;
+      break;
     case "-":
       total = subtract(num1, num2);
-      display.textContent = total;
-      clicked = [total];
-
-      console.log("in here", operator, num1, num2);
-
-      return clicked;
+      break;
     case "x":
       total = multiply(num1, num2);
-      display.textContent = total;
-      clicked = [total];
-
-      console.log("in here", operator, num1, num2);
-
-      return clicked;
+      break;
     case "/":
       total = divide(num1, num2);
-      display.textContent = total;
-      clicked = [total];
-      console.log("in here", operator, num1, num2);
-      return clicked;
+      break;
   }
+  display.textContent = total;
+  clicked = [total];
+  console.log("in here", operator, num1, num2);
+  return clicked;
 };
 
 btns.forEach((btn) => {
