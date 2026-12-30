@@ -6,6 +6,7 @@ let clicked = [];
 let num1;
 let num2;
 let operator;
+let setDisplay = true;
 
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
@@ -52,12 +53,25 @@ const operate = function (operator, num1, num2, clicked) {
 
 btns.forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.textContent === "C") {
+      clicked = [];
+      operatoridx = null;
+      display.textContent = "\u00A0";
+      return;
+    }
+    if (allNums.includes(btn.textContent) && setDisplay) {
+      display.textContent += btn.textContent;
+    } else if (allNums.includes(btn.textContent) && !setDisplay) {
+      display.textContent = btn.textContent;
+      setDisplay = true;
+    }
     if (btn.textContent !== "=") clicked.push(btn.textContent);
     if (allOperators.includes(btn.textContent)) {
       operator = btn.textContent;
       console.log(clicked.length);
       operatoridx = clicked.length - 1;
       console.log({ operatoridx });
+      setDisplay = false;
     }
     console.log({ operatoridx });
     if (btn.textContent === "=") {
