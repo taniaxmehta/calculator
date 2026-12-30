@@ -11,6 +11,18 @@ let setDisplay = true;
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
 
+const checkReplaceOperator = function (clicked, button) {
+  console.log(clicked, button);
+  if (allOperators.includes(clicked.at(-2))) {
+    clicked.pop();
+    clicked.pop();
+    console.log(clicked);
+    clicked.push(button);
+    console.log(clicked);
+  }
+  return clicked;
+};
+
 const rounded = function (num) {
   return Number(Math.round(num + "e8") + "e-8");
 };
@@ -35,6 +47,7 @@ const divide = function (num1, num2) {
 };
 
 const operate = function (operator, num1, num2, clicked) {
+  console.log({ operator }, { num1 }, { num2 }, { clicked });
   switch (operator) {
     case "+":
       total = add(num1, num2);
@@ -71,7 +84,7 @@ btns.forEach((btn) => {
     }
     if (button !== "=") clicked.push(button);
     if (allOperators.includes(button)) {
-      //write helper that checks if previous value is an operator, and replaces it
+      clicked = checkReplaceOperator(clicked, button);
       operator = button;
       operatoridx = clicked.length - 1;
       setDisplay = false;
