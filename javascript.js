@@ -124,6 +124,7 @@ btns.forEach((btn) => {
 
     if (button === "C") {
       setNull(expression);
+      display.textContent = "\u00A0";
     }
 
     if (button === ".") {
