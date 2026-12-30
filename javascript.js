@@ -18,6 +18,9 @@ let lastSet = null;
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
 
+let setAll = (obj, val) => Object.keys(obj).forEach((k) => (obj[k] = val));
+let setNull = (obj) => setAll(obj, null);
+
 const rounded = function (num) {
   return Number(Math.round(num + "e8") + "e-8");
 };
@@ -70,6 +73,7 @@ btns.forEach((btn) => {
   btn.addEventListener("click", () => {
     let button = btn.textContent;
 
+    //possibilities if user enters an operator
     if (allOperators.includes(button)) {
       console.log("inside operator set", lastSet);
       if (expression["operator"] === null) {
@@ -82,14 +86,14 @@ btns.forEach((btn) => {
         expression["operator"] = button;
         lastSet = "operator";
       } else {
-        operate(expression, (operator = button));
+        operate(expression, button);
         lastSet = "operator";
-
         return;
       }
       console.log(expression);
     }
 
+    //possibilities if user enters a number
     if (allNums.includes(button)) {
       if (expression["operator"] === null) {
         console.log("operator is null");
@@ -97,29 +101,86 @@ btns.forEach((btn) => {
         if (expression["num1"] !== null) {
           if (lastSet === "total") {
             expression["num1"] = button;
+            display.textContent = expression["num1"];
             lastSet = "number";
             console.log(expression);
             return;
           }
           expression["num1"] += button;
+          display.textContent = expression["num1"];
+
           lastSet = "number";
         } else {
           expression["num1"] = button;
+          display.textContent = expression["num1"];
+
           lastSet = "number";
         }
       } else {
         if (expression["num2"] !== null) {
           expression["num2"] += button;
+          display.textContent = expression["num2"];
+
           lastSet = "number";
         } else {
           expression["num2"] = button;
+          display.textContent = expression["num2"];
+
           lastSet = "number";
         }
       }
     }
 
+    //possibilities if user enters =
     if (button === "=") {
       operate(expression);
+    }
+
+    if (button === "C") {
+      setNull(expression);
+    }
+
+    if (button === ".") {
+      if (lastSet === "decimal") return;
+      if (expression["operator"] === null) {
+        expression["num1"]
+          ? (expression["num1"] += button)
+          : (expression["num1"] = "0.");
+        lastSet = "decimal";
+      } else {
+        expression["num2"]
+          ? (expression["num2"] += button)
+          : (expression["num2"] = "0.");
+        lastSet = "decimal";
+      }
+    }
+    if (button === "←") {
+      console.log("hi");
+      if (expression["operator"] === null) {
+        if (expression["num1"].length > 1) {
+          expression["num1"] = expression["num1"].slice(
+            0,
+            expression["num1"].length - 1,
+          );
+          display.textContent = expression["num1"];
+        } else {
+          expression["num1"] = null;
+          display.textContent = "\u00A0";
+        }
+        lastSet = "number";
+      } else {
+        if (expression["num2"].length > 1) {
+          expression["num2"] = expression["num2"].slice(
+            0,
+            expression["num2"].length - 1,
+          );
+          display.textContent = expression["num2"];
+        } else {
+          expression["num2"] = null;
+          display.textContent = "\u00A0";
+        }
+        lastSet = "number";
+      }
     }
     console.log(expression);
   });
