@@ -1,18 +1,11 @@
 const allNums = "0123456789";
 const allOperators = "+-/x";
 let total;
-let operatoridx;
-let clicked = [];
-let num1;
-let num2;
-let operator;
-let setDisplay = true;
 let expression = {
   num1: null,
   operator: null,
   num2: null,
 };
-console.log(expression);
 let lastSet = null;
 
 const btns = document.querySelectorAll("button");
@@ -75,12 +68,9 @@ btns.forEach((btn) => {
 
     //possibilities if user enters an operator
     if (allOperators.includes(button)) {
-      console.log("inside operator set", lastSet);
       if (expression["operator"] === null) {
-        console.log("operator is null");
         expression["operator"] = button;
         lastSet = "operator";
-        console.log(expression);
       }
       if (lastSet === "operator") {
         expression["operator"] = button;
@@ -90,20 +80,16 @@ btns.forEach((btn) => {
         lastSet = "operator";
         return;
       }
-      console.log(expression);
     }
 
     //possibilities if user enters a number
     if (allNums.includes(button)) {
       if (expression["operator"] === null) {
-        console.log("operator is null");
-        console.log(lastSet);
         if (expression["num1"] !== null) {
           if (lastSet === "total") {
             expression["num1"] = button;
             display.textContent = expression["num1"];
             lastSet = "number";
-            console.log(expression);
             return;
           }
           expression["num1"] += button;
@@ -155,7 +141,6 @@ btns.forEach((btn) => {
       }
     }
     if (button === "←") {
-      console.log("hi");
       if (expression["operator"] === null) {
         if (expression["num1"].length > 1) {
           expression["num1"] = expression["num1"].slice(
@@ -182,6 +167,5 @@ btns.forEach((btn) => {
         lastSet = "number";
       }
     }
-    console.log(expression);
   });
 });
