@@ -11,23 +11,27 @@ let setDisplay = true;
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
 
+const rounded = function (num) {
+  return Number(Math.round(num + "e8") + "e-8");
+};
+
 const add = function (num1, num2) {
   num1 = Number(num1);
   num2 = Number(num2);
-  return num1 + num2;
+  return rounded(num1 + num2);
 };
 
 const subtract = function (num1, num2) {
-  return num1 - num2;
+  return rounded(num1 - num2);
 };
 
 const multiply = function (num1, num2) {
-  return num1 * num2;
+  return rounded(num1 * num2);
 };
 
 const divide = function (num1, num2) {
   if (num2 === 0) return NaN;
-  return num1 / num2;
+  return rounded(num1 / num2);
 };
 
 const operate = function (operator, num1, num2, clicked) {
@@ -53,28 +57,29 @@ const operate = function (operator, num1, num2, clicked) {
 
 btns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (btn.textContent === "C") {
+    let button = btn.textContent;
+    if (button === "C") {
       clicked = [];
       operatoridx = null;
       display.textContent = "\u00A0";
       return;
     }
-    if (allNums.includes(btn.textContent) && setDisplay) {
-      display.textContent += btn.textContent;
-    } else if (allNums.includes(btn.textContent) && !setDisplay) {
-      display.textContent = btn.textContent;
+    if (allNums.includes(button) && setDisplay) {
+      display.textContent += button;
+    } else if (allNums.includes(button) && !setDisplay) {
+      display.textContent = button;
       setDisplay = true;
     }
-    if (btn.textContent !== "=") clicked.push(btn.textContent);
-    if (allOperators.includes(btn.textContent)) {
-      operator = btn.textContent;
+    if (button !== "=") clicked.push(button);
+    if (allOperators.includes(button)) {
+      operator = button;
       console.log(clicked.length);
       operatoridx = clicked.length - 1;
       console.log({ operatoridx });
       setDisplay = false;
     }
     console.log({ operatoridx });
-    if (btn.textContent === "=") {
+    if (button === "=") {
       console.log(clicked);
       console.log({ operatoridx });
       num1 = clicked.slice(0, operatoridx).join("");
