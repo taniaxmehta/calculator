@@ -69,10 +69,8 @@ const operate = function (expression, newOperator = undefined) {
 btns.forEach((btn) => {
   btn.addEventListener("click", () => {
     let button = btn.textContent;
+
     if (allOperators.includes(button)) {
-      //we have to know if we are REPLACING an operator or computing
-      //if we JUST set an operator, then we are replacing
-      //if we JUST set a number, then we are computing
       console.log("inside operator set", lastSet);
       if (expression["operator"] === null) {
         console.log("operator is null");
@@ -84,17 +82,25 @@ btns.forEach((btn) => {
         expression["operator"] = button;
         lastSet = "operator";
       } else {
-        //operate
+        operate(expression, (operator = button));
         lastSet = "operator";
 
         return;
       }
       console.log(expression);
     }
+
     if (allNums.includes(button)) {
       if (expression["operator"] === null) {
         console.log("operator is null");
+        console.log(lastSet);
         if (expression["num1"] !== null) {
+          if (lastSet === "total") {
+            expression["num1"] = button;
+            lastSet = "number";
+            console.log(expression);
+            return;
+          }
           expression["num1"] += button;
           lastSet = "number";
         } else {
