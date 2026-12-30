@@ -51,7 +51,6 @@ const operate = function (operator, num1, num2, clicked) {
   }
   display.textContent = total;
   clicked = [total];
-  console.log("in here", operator, num1, num2);
   return clicked;
 };
 
@@ -72,21 +71,15 @@ btns.forEach((btn) => {
     }
     if (button !== "=") clicked.push(button);
     if (allOperators.includes(button)) {
+      //write helper that checks if previous value is an operator, and replaces it
       operator = button;
-      console.log(clicked.length);
       operatoridx = clicked.length - 1;
-      console.log({ operatoridx });
       setDisplay = false;
     }
-    console.log({ operatoridx });
     if (button === "=") {
-      console.log(clicked);
-      console.log({ operatoridx });
       num1 = clicked.slice(0, operatoridx).join("");
       num2 = clicked.slice(operatoridx + 1).join("");
-      console.log({ operator, num1, num2 });
       clicked = operate(operator, num1, num2, clicked);
-      console.log(clicked);
     }
   });
 });
