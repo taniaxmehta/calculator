@@ -7,21 +7,16 @@ let num1;
 let num2;
 let operator;
 let setDisplay = true;
+let expression = {
+  num1: null,
+  operator: null,
+  num2: null,
+};
+console.log(expression);
+let lastSet = null;
 
 const btns = document.querySelectorAll("button");
 const display = document.querySelector(".display");
-
-const checkReplaceOperator = function (clicked, button) {
-  console.log(clicked, button);
-  if (allOperators.includes(clicked.at(-2))) {
-    clicked.pop();
-    clicked.pop();
-    console.log(clicked);
-    clicked.push(button);
-    console.log(clicked);
-  }
-  return clicked;
-};
 
 const rounded = function (num) {
   return Number(Math.round(num + "e8") + "e-8");
@@ -46,53 +41,80 @@ const divide = function (num1, num2) {
   return rounded(num1 / num2);
 };
 
-const operate = function (operator, num1, num2, clicked) {
-  console.log({ operator }, { num1 }, { num2 }, { clicked });
-  switch (operator) {
+const operate = function (expression, newOperator = undefined) {
+  switch (expression["operator"]) {
     case "+":
-      total = add(num1, num2);
+      total = add(expression["num1"], expression["num2"]);
       break;
     case "-":
-      total = subtract(num1, num2);
+      total = subtract(expression["num1"], expression["num2"]);
       break;
     case "x":
-      total = multiply(num1, num2);
+      total = multiply(expression["num1"], expression["num2"]);
       break;
     case "/":
-      total = divide(num1, num2);
+      total = divide(expression["num1"], expression["num2"]);
       break;
   }
   display.textContent = total;
-  clicked = [total];
-  return clicked;
+  expression["num1"] = total;
+  expression["num2"] = null;
+  newOperator
+    ? (expression["operator"] = newOperator)
+    : (expression["operator"] = null);
+  lastSet = "total";
+  return;
 };
 
 btns.forEach((btn) => {
   btn.addEventListener("click", () => {
     let button = btn.textContent;
-    if (button === "C") {
-      clicked = [];
-      operatoridx = null;
-      display.textContent = "\u00A0";
-      return;
-    }
-    if (allNums.includes(button) && setDisplay) {
-      display.textContent += button;
-    } else if (allNums.includes(button) && !setDisplay) {
-      display.textContent = button;
-      setDisplay = true;
-    }
-    if (button !== "=") clicked.push(button);
     if (allOperators.includes(button)) {
-      clicked = checkReplaceOperator(clicked, button);
-      operator = button;
-      operatoridx = clicked.length - 1;
-      setDisplay = false;
+      //we have to know if we are REPLACING an operator or computing
+      //if we JUST set an operator, then we are replacing
+      //if we JUST set a number, then we are computing
+      console.log("inside operator set", lastSet);
+      if (expression["operator"] === null) {
+        console.log("operator is null");
+        expression["operator"] = button;
+        lastSet = "operator";
+        console.log(expression);
+      }
+      if (lastSet === "operator") {
+        expression["operator"] = button;
+        lastSet = "operator";
+      } else {
+        //operate
+        lastSet = "operator";
+
+        return;
+      }
+      console.log(expression);
     }
+    if (allNums.includes(button)) {
+      if (expression["operator"] === null) {
+        console.log("operator is null");
+        if (expression["num1"] !== null) {
+          expression["num1"] += button;
+          lastSet = "number";
+        } else {
+          expression["num1"] = button;
+          lastSet = "number";
+        }
+      } else {
+        if (expression["num2"] !== null) {
+          expression["num2"] += button;
+          lastSet = "number";
+        } else {
+          expression["num2"] = button;
+          lastSet = "number";
+        }
+      }
+    }
+
     if (button === "=") {
-      num1 = clicked.slice(0, operatoridx).join("");
-      num2 = clicked.slice(operatoridx + 1).join("");
-      clicked = operate(operator, num1, num2, clicked);
+      operate(expression);
     }
+    console.log(expression);
   });
 });
